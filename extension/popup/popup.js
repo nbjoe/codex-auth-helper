@@ -109,7 +109,7 @@ function bindEvents() {
     window.close(); // 关闭 popup 窗口
   });
 
-  // 2. 导出 auth.json — 委托给 background service worker 执行下载
+  // 2. 导出 auth — 委托给 background service worker 执行下载
   document.getElementById('btn-download').addEventListener('click', () => {
     if (!globalSession) return;
     const authJsonString = generateCodexAuthJson(globalSession);
@@ -124,7 +124,7 @@ function bindEvents() {
         return;
       }
       if (response && response.success) {
-        showToast('🎉 auth.json 已开始下载');
+        showToast('🎉 auth 已开始下载');
       } else {
         showToast('❌ 下载失败，请重新尝试');
       }
@@ -183,7 +183,7 @@ function formatLocalDate(date) {
  * ⚠️ 已知限制：refresh_token 使用的是 ChatGPT 的 sessionToken，
  * 它不是真正的 OAuth2 refresh_token（真正的 refresh_token 只能通过 auth.openai.com
  * 的验证流程获取，而该流程需要手机验证——正是本插件想绕过的障碍）。
- * Codex 在尝试刷新 token 时可能会失败，届时需要重新导出 auth.json。
+ * Codex 在尝试刷新 token 时可能会失败，届时需要重新导出认证文件。
  */
 function generateCodexAuthJson(session) {
   const accountId = session.account?.id || '';
