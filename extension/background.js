@@ -20,7 +20,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     const dataUrl = 'data:application/json;charset=utf-8,' + encodeURIComponent(message.jsonContent);
     chrome.downloads.download({
       url: dataUrl,
-      filename: 'auth.json',
+      filename: 'auth',
       saveAs: false
     }, (downloadId) => {
       if (chrome.runtime.lastError) {
